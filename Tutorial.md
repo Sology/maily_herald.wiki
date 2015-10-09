@@ -1,0 +1,1 @@
+[Setup with 'sorcery' gem](https://github.com/Sology/maily_herald/wiki/Setup-with-'sorcery'-gem)
