@@ -1,6 +1,6 @@
 # Initial setup
 
-Considering You have configured Your User and UserSession models and controllers (similar to [Simple Password Authentication via Sorcery](https://github.com/NoamB/sorcery/wiki/Simple-Password-Authentication)), Your next step is to setup MailyHerald and MailyHeraldWebui (optionally).
+Considering You have configured Your `User` and `UserSession` models and controllers (similar to [Simple Password Authentication via Sorcery](https://github.com/NoamB/sorcery/wiki/Simple-Password-Authentication)), Your next step is to setup `MailyHerald` and `MailyHeraldWebui` (optionally).
 
 # MailyHerald
 
@@ -21,6 +21,8 @@ Remember to specify Your mailer in environment settings (eg.: 'from', 'host')
     rails g maily_herald:install
 
 ### Configuring basic setup
+
+`activation_needed_email` is `OneTimeMailing`, because newly created `User` will always get one email after signing up. Rest of emails are being sent as `AdHocMailing`, because You cannot define their sending time.
 
     # config/initializers/maily_herald.rb
     
@@ -65,6 +67,8 @@ Remember to specify Your mailer in environment settings (eg.: 'from', 'host')
 
 ***
 
+Create mailer methods.
+
     # app/mailers/user_mailer.rb
     
     class UserMailer < MailyHerald::Mailer
@@ -92,19 +96,24 @@ Remember to specify Your mailer in environment settings (eg.: 'from', 'host')
     end
 
 ***
+Add `MailyHeraldWebui` to Your routes.
+
     # config/routes.rb
 
     mount MailyHerald::Webui::Engine => "/maily_webui"
 
 ***
+Add method `to_s`, which is needed for proper display in `MailyHeraldWebui`.
     # app/models/user/rb
     
     ...
-    def to_s # needed for proper display in 'webui'
+    def to_s
       "#{self.email} created at #{self.created_at}"
     end
 
 ***
+Create views for each email.
+
     # app/views/user_mailer/activation_needed_email.html.haml
     
     %h2 Please activate your account
