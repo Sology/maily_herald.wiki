@@ -140,3 +140,10 @@ Create views for each email.
 Remember to run background processing when running Your app.
 
     maily_herald paperboy --start
+    bundle exec sidekiq -v
+
+The simple way to do this it to use `foreman` gem. Your `Procfile` should look like this:
+
+    web: bundle exec rails s
+    worker: bundle exec sidekiq -v
+    paperboy: bundle exec maily_herald paperboy
